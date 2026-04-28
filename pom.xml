@@ -25,6 +25,29 @@
             <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
+        <!-- JUnit 5 (for Nikita's tests) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>5.9.2</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUnit 5 engine -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.9.2</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Runs JUnit 4 and JUnit 5 tests together -->
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <version>5.9.2</version>
+            <scope>test</scope>
+        </dependency>
 
         <!-- Mockito 5.14.2 — supports Java 23, JUnit 4 compatible -->
         <!-- mockito-inline is built in — do NOT add it separately -->
