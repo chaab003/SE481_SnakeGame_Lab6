@@ -84,6 +84,7 @@ public class BoardPanel extends JPanel {
 	/**
 	 * Clears all of the tiles on the board and sets their values to null.
 	 */
+	//needs testing
 	public void clearBoard() {
 		for(int i = 0; i < tiles.length; i++) {
 			tiles[i] = null;
@@ -295,5 +296,6 @@ public class BoardPanel extends JPanel {
 			break;
 		}
 	}
+
 
 }
