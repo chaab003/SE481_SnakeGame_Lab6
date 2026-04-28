@@ -58,7 +58,7 @@ public class SnakeGame extends JFrame {
 	/**
 	 * The Clock instance for handling the game logic.
 	 */
-	private Clock logicTimer;
+	private Clock logicTimer;		//clock type: Game update timing, needs testing(via CLOCK Tests)
 	
 	/**
 	 * Whether or not we're running a new game.
@@ -78,12 +78,12 @@ public class SnakeGame extends JFrame {
 	/**
 	 * The list that contains the points for the snake.
 	 */
-	private LinkedList<Point> snake;
+	private LinkedList<Point> snake;			//snake body position
 	
 	/**
 	 * The list that contains the queued directions.
 	 */
-	private LinkedList<Direction> directions;
+	private LinkedList<Direction> directions;		//queued direction changes
 	
 	/**
 	 * The current score.
@@ -105,6 +105,11 @@ public class SnakeGame extends JFrame {
 	 * and sets up the controller input.
 	 */
 	private SnakeGame() {
+
+		//Start → Set window properties →
+		// Create BoardPanel/SidePanel → Add to window → Add KeyListener →
+		// Pack window → Center → Show → End
+
 		super("Snake Remake");
 		setLayout(new BorderLayout());
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -295,6 +300,8 @@ public class SnakeGame extends JFrame {
 	 * Updates the game's logic.
 	 */
 	private void updateGame() {
+
+		// calls updateSnake() to move snake and get collisions result
 		/*
 		 * Gets the type of tile that the head of the snake collided with. If 
 		 * the snake hit a wall, SnakeBody will be returned, as both conditions
