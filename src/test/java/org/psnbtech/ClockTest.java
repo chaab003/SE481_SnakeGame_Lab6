@@ -51,7 +51,7 @@ public class ClockTest
     }
 
     @Test
-    // Accumulate cycles, then resets, then confirms the counter is empty
+    // Accumulates cycles, then resets, then confirms the counter is empty
     public void resetClearsElapsedCycles() throws InterruptedException
     {
         Thread.sleep(120);
@@ -96,7 +96,7 @@ public class ClockTest
      */
 
     @Test
-    // covers update() edge [1,2] (T, not paused enters if) and edge [2,3] (merge from if to exit).
+    // Covers update() edge [1,2] (T, not paused enters if) and edge [2,3] (merge from if to exit).
     // After 200ms on a 50ms per cycle clock, there should be at least one cycle
     public void updateAccumulatesCyclesWhenNotPaused() throws InterruptedException
     {
@@ -106,7 +106,7 @@ public class ClockTest
     }
 
     @Test
-    // covers update() edge [1,3] (F, paused skips if and goes straight to the lastUpdate assignment).
+    // Covers update() edge [1,3] (F, paused skips if and goes straight to the lastUpdate assignment).
     // Should be no cycles while paused.
     public void updateDoesNotAccumulateCyclesWhenPaused() throws InterruptedException
     {
@@ -117,7 +117,7 @@ public class ClockTest
     }
 
     @Test
-    // verifies pause,unpause state transition
+    // Verifies pause,unpause state transition
     public void updateResumesAccumulatingAfterUnpause() throws InterruptedException
     {
         clock.setPaused(true);
@@ -142,8 +142,8 @@ public class ClockTest
 
     @Test
     /*
-     * covers hasElapsedCycle() edge [1,3] (F, no cycles available) and edge [3,4] (exit from false branch).
-     * On a fresh clock, elapsedCycles is 0, so the method returns false.
+     * Covers hasElapsedCycle() edge [1,3] (F, no cycles available) and edge [3,4] (exit from false branch)
+     * On a fresh clock, elapsedCycles is 0, so the method returns false
      */
     public void hasElapsedCycleReturnsFalseWhenNoCyclesElapsed()
     {
@@ -152,8 +152,8 @@ public class ClockTest
 
     @Test
     /*
-     * covers hasElapsedCycle() edge [1,2] (T, cycles are available, decrement and return true)
-     * and edge [2,4] (exit from true branch).
+     * Covers hasElapsedCycle() edge [1,2] (T, cycles are available, decrement and return true)
+     * and edge [2,4] (exit from true branch)
      */
     public void hasElapsedCycleReturnsTrueWhenCyclesAvailable() throws InterruptedException
     {
@@ -163,8 +163,8 @@ public class ClockTest
     }
 
     @Test
-    /* Confirms the elapsedCycles-- statement by draining cycles until none
-     *  If hasElapsedCycle() doesn't decrement, this loop will not terminate & safety counter triggers fail()
+    /* Confirms the elapsedCycles statement by draining cycles until none
+     * If hasElapsedCycle() doesn't decrement, this loop will not terminate & safety counter triggers fail()
      */
     public void hasElapsedCycleDecrementsCounter() throws InterruptedException
     {
@@ -192,7 +192,6 @@ public class ClockTest
         Thread.sleep(120);
         clock.update();
 
-        // Peek multiple times — should not consume the cycle.
         assertTrue(clock.peekElapsedCycle());
         assertTrue(clock.peekElapsedCycle());
         assertTrue(clock.hasElapsedCycle());
