@@ -45,7 +45,7 @@ public class SnakeGameResetTest
     private LinkedList<Point>     snake;
     private LinkedList<Direction> directions;
 
-    // Mock for the board. Checks setTile()
+    // Mock board checks setTile()
     private BoardPanel boardMock;
 
     @Before
