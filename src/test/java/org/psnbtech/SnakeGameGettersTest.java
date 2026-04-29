@@ -30,7 +30,7 @@ public class SnakeGameGettersTest
     @Before
     public void setUp() throws Exception
     {
-        // Create a SnakeGame instance without running its JFrame constructor.
+        // Creates a SnakeGame instance without running its JFrame constructor.
         // CALLS_REAL_METHODS ensures the actual getter code is executed.
         game = Mockito.mock(SnakeGame.class, Mockito.CALLS_REAL_METHODS);
 
@@ -116,7 +116,6 @@ public class SnakeGameGettersTest
     // Returns directions.peek() to front of the queue
     public void getDirectionReturnsFrontOfQueue() throws Exception
     {
-        // Replaces directions queue with one containing a known value
         LinkedList<Direction> queue = new LinkedList<>();
         queue.add(Direction.East);
         setVariable("directions", queue);
