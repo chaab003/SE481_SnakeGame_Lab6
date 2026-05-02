@@ -110,10 +110,7 @@ public class BoardPanelPaintComponentTest {
     @Test
     public void tc3_gameOver_whiteOverlayAppears() {
         when(mockGame.isGameOver()).thenReturn(true);
-
         boardPanel.paintComponent(graphics);
-
-        // N19→N22: overlay drawn in white
         assertTrue(
                 "Game over overlay should draw white text on screen",
                 imageContainsColor(Color.WHITE)
@@ -164,7 +161,7 @@ public class BoardPanelPaintComponentTest {
         );
     }
 
-    @Test
+   @Test
     public void testSetAndGetTile() {
         boardPanel.setTile(5, 5, TileType.Fruit);
         assertEquals(TileType.Fruit, boardPanel.getTile(5, 5));
